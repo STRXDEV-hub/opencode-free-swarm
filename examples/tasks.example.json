@@ -1,0 +1,28 @@
+{
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Add slugify helper",
+      "description": "Create src/slugify.ts exporting slugify(input: string): string that lowercases, trims, replaces runs of non-alphanumeric characters with '-', and trims leading/trailing '-'. Add tests in tests/slugify.test.ts.",
+      "touches": ["src/slugify.ts", "tests/slugify.test.ts"],
+      "acceptance": [
+        "slugify('Hello, World!') === 'hello-world'",
+        "slugify('  A  B  ') === 'a-b'",
+        "Empty input returns an empty string"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "T2",
+      "title": "Export slugify from package entry",
+      "description": "Re-export slugify from src/index.ts without removing existing exports. Add a test in tests/index.test.ts verifying the export.",
+      "touches": ["src/index.ts", "tests/index.test.ts"],
+      "acceptance": [
+        "src/index.ts re-exports slugify from ./slugify",
+        "Existing exports keep working"
+      ],
+      "dependsOn": ["T1"],
+      "role": "coder"
+    }
+  ]
+}

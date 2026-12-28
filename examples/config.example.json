@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "privacy": "zero-retention",
+  "autopilot": true,
+  "maxParallelTasks": 2,
+  "maxRetriesPerTask": 2,
+  "baseBranch": null,
+  "lanes": {
+    "mode": "spawn",
+    "count": 2,
+    "proxies": [],
+    "opencodeBin": null,
+    "portBase": 43100,
+    "listenHost": "127.0.0.1",
+    "connectHosts": [],
+    "startupTimeoutMs": 30000,
+    "turnTimeoutMs": 600000,
+    "pollIntervalMs": 1000,
+    "extraEnv": {},
+    "laneExec": [],
+    "sharedUrl": null,
+    "sharedPassword": null,
+    "externals": []
+  },
+  "models": {
+    "planner": ["opencode/deepseek-v4.1-flash-free"],
+    "coder": ["opencode/deepseek-v4.1-flash-free", "opencode/hy4-flash-free"],
+    "tester": ["opencode/hy4-flash-free", "opencode/deepseek-v4.1-flash-free"],
+    "reviewer": ["opencode/hy4-flash-free", "opencode/deepseek-v4.1-flash-free"],
+    "resolver": ["opencode/deepseek-v4.1-flash-free", "opencode/hy4-flash-free"]
+  },
+  "gates": {
+    "commands": [],
+    "autoDetect": true,
+    "autoInstall": true,
+    "timeoutMs": 300000,
+    "allowTestEdits": false,
+    "detectTestIntegrity": true,
+    "env": {}
+  },
+  "review": {
+    "enabled": true,
+    "required": true,
+    "maxDiffChars": 30000
+  },
+  "planner": {
+    "maxTasks": 12,
+    "repairAttempts": 1,
+    "includeFiles": 150
+  },
+  "rotation": {
+    "lockGuard": true,
+    "guardUnit": "opencode-unlimited-guard.service",
+    "command": "",
+    "hookTimeoutMs": 120000,
+    "cooldownMs": 5000,
+    "quotaParkMs": 900000,
+    "maxQuotaWaitMs": 60000,
+    "maxRotationsPerTurn": 4
+  },
+  "worktreeDir": ".swarm/worktrees"
+}

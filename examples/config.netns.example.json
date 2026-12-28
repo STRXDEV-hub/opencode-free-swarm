@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "privacy": "zero-retention",
+  "autopilot": true,
+  "maxParallelTasks": 2,
+  "lanes": {
+    "mode": "spawn",
+    "count": 2,
+    "listenHost": "0.0.0.0",
+    "connectHosts": ["10.200.1.2", "10.200.2.2"],
+    "laneExec": [
+      ["ip", "netns", "exec", "swarm-lane-1"],
+      ["ip", "netns", "exec", "swarm-lane-2"]
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "privacy": "zero-retention",
+  "autopilot": true,
+  "maxParallelTasks": 2,
+  "lanes": {
+    "mode": "spawn",
+    "count": 2,
+    "proxies": ["http://127.0.0.1:25344", "http://127.0.0.1:25345"]
+  }
+}
