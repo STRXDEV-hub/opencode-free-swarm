@@ -1,0 +1,12 @@
+id = "swarm-buttons"
+name = "Swarm"
+version = "0.2.0"
+contract = "1.22"
+description = "Control opencode-free-swarm from OpenCode Desktop: goal, doctor, plan, run, stop, live status and logs"
+homepage = "https://github.com/STRXDEV-hub/opencode-free-swarm"
+license = "MIT"
+entry = "init.ts"
+capabilities = ["process"]
+
+[[stores]]
+name = "settings"

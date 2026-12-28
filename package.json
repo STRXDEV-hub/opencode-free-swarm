@@ -27,6 +27,7 @@
     "scripts",
     "docs",
     "examples",
+    "plugin",
     "README.md",
     "LICENSE"
   ],

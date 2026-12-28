@@ -13,7 +13,8 @@ once everything is green.
 > See [docs/architecture.md](docs/architecture.md),
 > [docs/phase-0-findings.md](docs/phase-0-findings.md),
 > [docs/mvp-validation.md](docs/mvp-validation.md) (a real unattended 3-task
-> run) and [docs/oss-review.md](docs/oss-review.md).
+> run), [docs/desktop-plugin.md](docs/desktop-plugin.md) (the OpenCode Desktop
+> GUI plugin) and [docs/oss-review.md](docs/oss-review.md).
 
 ## Why
 
@@ -78,6 +79,21 @@ Exit codes: `0` success/planned, `1` failed, `2` usage/config error, `130`
 interrupted. During `run`, the first Ctrl-C performs a graceful abort (lanes
 stopped, rotation guard restored, state marked `interrupted`); a second
 Ctrl-C forces exit.
+
+## OpenCode Desktop GUI plugin
+
+A real GUI plugin lives in [`plugin/gui/`](plugin/gui/) (`id = "swarm-buttons"`,
+GUI contract `1.22`, `capabilities = ["process"]`). It adds a **Swarm** panel
+and titlebar item to OpenCode Desktop that drives the CLI in the active project
+repository: goal editor, lanes / autopilot / review toggles, **Doctor**
+(+ model probe), **Plan**, **Run**, **Stop**, live status/tasks/lanes, **Logs**
+events and toasts. It also registers `/swarm [goal]` and palette commands.
+
+Install by copying the folder into `~/.config/opencode/plugins/swarm-buttons`,
+then approve/enable **Swarm** in Desktop (Settings › Extensions › Plugins).
+After updating plugin files, reload and re-approve the plugin (approval is tied
+to the files' SHA-256). Full guide, options (`repoPath`/`cliPath`/`bunPath`) and
+troubleshooting: [docs/desktop-plugin.md](docs/desktop-plugin.md).
 
 ## How a run works
 
