@@ -14,7 +14,8 @@ once everything is green.
 > [docs/phase-0-findings.md](docs/phase-0-findings.md),
 > [docs/mvp-validation.md](docs/mvp-validation.md) (a real unattended 3-task
 > run), [docs/desktop-plugin.md](docs/desktop-plugin.md) (the OpenCode Desktop
-> GUI plugin) and [docs/oss-review.md](docs/oss-review.md).
+> GUI plugin), [docs/skill.md](docs/skill.md) (the OpenCode agent skill) and
+> [docs/oss-review.md](docs/oss-review.md).
 
 ## Why
 
@@ -94,6 +95,27 @@ then approve/enable **Swarm** in Desktop (Settings › Extensions › Plugins).
 After updating plugin files, reload and re-approve the plugin (approval is tied
 to the files' SHA-256). Full guide, options (`repoPath`/`cliPath`/`bunPath`) and
 troubleshooting: [docs/desktop-plugin.md](docs/desktop-plugin.md).
+
+## OpenCode skill
+
+For agent-driven use in any project there is an OpenCode skill in
+[`skills/opencode-free-swarm/`](skills/opencode-free-swarm/) (`SKILL.md` +
+`scripts/swarm` helper). It teaches an OpenCode agent to run the CLI safely:
+clean-repo/doctor preflight, optional plan, detached `run` with log capture,
+`status --json` / `logs --json` polling, result summary and `stop`.
+
+Install it globally with a copy or symlink:
+
+```sh
+mkdir -p ~/.config/opencode/skills
+rm -rf ~/.config/opencode/skills/opencode-free-swarm
+ln -sfn /path/to/opencode-free-swarm/skills/opencode-free-swarm \
+  ~/.config/opencode/skills/opencode-free-swarm
+```
+
+Then ask OpenCode to use the swarm for a goal (or reference
+`@opencode-free-swarm`). Full guide and `opencode.json` options:
+[docs/skill.md](docs/skill.md).
 
 ## How a run works
 

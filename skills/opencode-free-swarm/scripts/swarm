@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Locate the opencode-free-swarm checkout and Bun, then exec the CLI.
+# Honors SWARM_CLI (path to src/cli.ts), SWARM_REPO (checkout dir) and
+# SWARM_BUN (bun executable).
+set -euo pipefail
+
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+repo_root="$(cd -- "$script_dir/../../.." && pwd)"
+
+cli="${SWARM_CLI:-}"
+if [[ -z "$cli" ]]; then
+  candidates=()
+  if [[ -n "${SWARM_REPO:-}" ]]; then candidates+=("$SWARM_REPO/src/cli.ts"); fi
+  candidates+=(
+    "$repo_root/src/cli.ts"
+    "$HOME/Projects/opencode-free-swarm/src/cli.ts"
+    "$HOME/opencode-free-swarm/src/cli.ts"
+  )
+  for candidate in "${candidates[@]}"; do
+    if [[ -f "$candidate" ]]; then
+      cli="$candidate"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$cli" || ! -f "$cli" ]]; then
+  if [[ -z "${SWARM_CLI:-}" && -z "${SWARM_REPO:-}" ]] && command -v swarm >/dev/null 2>&1; then
+    exec swarm "$@"
+  fi
+  echo "swarm: cannot find opencode-free-swarm (src/cli.ts)." >&2
+  echo "Set SWARM_REPO=/path/to/opencode-free-swarm or SWARM_CLI=/path/to/src/cli.ts." >&2
+  exit 127
+fi
+
+bun_bin="${SWARM_BUN:-}"
+if [[ -z "$bun_bin" ]]; then
+  if command -v bun >/dev/null 2>&1; then
+    bun_bin="$(command -v bun)"
+  else
+    for candidate in \
+      "$HOME/.bun/bin/bun" \
+      /usr/local/bin/bun \
+      /usr/bin/bun \
+      /opt/homebrew/bin/bun; do
+      if [[ -x "$candidate" ]]; then
+        bun_bin="$candidate"
+        break
+      fi
+    done
+  fi
+fi
+
+if [[ -z "$bun_bin" ]]; then
+  echo "swarm: cannot find Bun. Install it from https://bun.sh or set SWARM_BUN=/path/to/bun." >&2
+  exit 127
+fi
+
+exec "$bun_bin" "$cli" "$@"
