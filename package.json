@@ -1,0 +1,48 @@
+{
+  "name": "opencode-free-swarm",
+  "version": "0.1.0",
+  "description": "Deterministic multi-agent swarm orchestrator for OpenCode free models: task DAG, git worktrees, gates, review, merge queue and isolated quota lanes.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/STRXDEV-hub/opencode-free-swarm#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/STRXDEV-hub/opencode-free-swarm.git"
+  },
+  "bugs": {
+    "url": "https://github.com/STRXDEV-hub/opencode-free-swarm/issues"
+  },
+  "keywords": [
+    "opencode",
+    "swarm",
+    "multi-agent",
+    "orchestrator",
+    "free-models",
+    "worktree",
+    "bun",
+    "typescript"
+  ],
+  "files": [
+    "src",
+    "scripts",
+    "docs",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "swarm": "./src/cli.ts"
+  },
+  "scripts": {
+    "swarm": "bun run src/cli.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "bun": ">=1.3.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.0",
+    "typescript": "^5.9.0"
+  }
+}
